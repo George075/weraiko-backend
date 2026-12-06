@@ -85,7 +85,6 @@ class CompanyAdmin(admin.ModelAdmin):
     list_display = ('name', 'slug', 'website')
     search_fields = ('name',)
     prepopulated_fields = {'slug': ('name',)}
-    # This allows you to see the logo in the admin list
     readonly_fields = ('logo_preview',)
 
     fieldsets = (
@@ -97,17 +96,17 @@ class CompanyAdmin(admin.ModelAdmin):
         }),
         ('Branding', {
             'fields': ('logo', 'logo_preview'),
-            'description': 'Upload a company logo. (Cropping is handled on the frontend).'
+            'description': 'Upload a company logo.'
         }),
     )
 
-def logo_preview(self, obj):
+    def logo_preview(self, obj):
         if obj.logo:
             return f'<img src="{obj.logo.url}" style="max-height: 100px; border-radius: 8px;" />'
         return "No logo uploaded"
     logo_preview.allow_tags = True
     logo_preview.short_description = "Current Logo"
-
+    
 # Keep your existing JobAdmin
 @admin.register(Job)
 class JobAdmin(admin.ModelAdmin):
