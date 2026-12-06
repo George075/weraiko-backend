@@ -18,7 +18,9 @@
       <span><i class="bi bi-clock" style="color: #f59e0b;"></i> {{ guide.read_minutes }} min read</span>
     </div>
   </div>
-
+ <div style="width: 100%; aspect-ratio: 16/9; border-radius: 14px; margin: 2rem 0; overflow: hidden;">
+    <img src="{{ guide.cover_image.url }}" alt="{{ guide.title }}" style="width: 100%; height: 100%; object-fit: cover;">
+  </div>
   <div style="font-size: 1.02rem; line-height: 1.8; color: #475569;">
     {{ guide_content_html|safe }}
   </div>

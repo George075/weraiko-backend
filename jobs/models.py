@@ -65,11 +65,17 @@ class Job(models.Model):
         ('Human Resources (HR)', 'Human Resources (HR)'),
         ('Finance & Accounting', 'Finance & Accounting'),
         ('Hospitality & Tourism', 'Hospitality & Tourism'),
-        ('Health & Medicine', 'Health & Medicine'),
+        ('Hospital Jobs', 'Hospital Jobs'),
         ('Education & Teaching', 'Education & Teaching'),
         ('Sales & Marketing', 'Sales & Marketing'),
         ('Transport & Logistics', 'Transport & Logistics'),
         ('Security & Safety', 'Security & Safety'),
+        ('Supply Chain & Procurement', 'Supply Chain & Procurement'),
+        ('Government Jobs', 'Government Jobs'),
+        ('Legal Jobs', 'Legal Jobs'),
+        ('Ngo Jobs', 'Ngo Jobs'),
+
+
     ]
 
     # ---- Core ----
@@ -208,6 +214,7 @@ class Guide(models.Model):
     slug = models.SlugField(max_length=220, unique=True, blank=True)
     category = models.CharField(max_length=60, choices=CATEGORY_CHOICES)
     excerpt = models.CharField(max_length=320)
+    cover_image = models.ImageField(upload_to='guide_covers/', blank=True, null=True)
     content = models.TextField()
     author = models.CharField(max_length=120, default='Weraiko Team')
     read_minutes = models.PositiveIntegerField(default=4)
@@ -232,3 +239,5 @@ class Guide(models.Model):
 
     def __str__(self):
         return f'{self.title} ({self.category})'
+
+

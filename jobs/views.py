@@ -456,26 +456,20 @@ def companies_index(request):
 # New Server-Rendered Pages (Clean URLs)
 # ============================================================
 
-def home_page(request):
-    """Serves the homepage."""
-    # We will create this template next
-    return render(request, 'jobs/home.html')
-
-def jobs_index(request):
-    """Serves the main jobs search page."""
-    # We will create this template next
-    return render(request, 'jobs/index.html')
+# ============================================================
+# Server-Rendered Guide Pages (For SEO & AdSense)
+# ============================================================
 
 def guide_list_page(request):
-    """Serves the list of career guides (for SEO)."""
+    """Serves the list of career guides in HTML for Google bots."""
     guides = Guide.objects.filter(is_published=True).order_by('-published_at')
     return render(request, 'jobs/guide_list.html', {'guides': guides})
 
 def guide_detail_page(request, slug):
-    """Serves a single guide (for SEO)."""
+    """Serves a single guide in HTML."""
     guide = get_object_or_404(Guide, slug=slug, is_published=True)
     
-    # Convert the markdown-like content to HTML
+    # Convert the text content to HTML
     content_html = _render_full_description(guide.content)
     
     return render(request, 'jobs/guide_detail.html', {
