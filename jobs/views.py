@@ -195,11 +195,13 @@ CATEGORY_SLUGS = {
     'hr-jobs-in-kenya':               ('Human Resources (HR)',      'Human Resources (HR) Jobs in Kenya'),
     'finance-jobs-in-kenya':          ('Finance & Accounting',      'Finance & Accounting Jobs in Kenya'),
     'hospitality-jobs-in-kenya':      ('Hospitality & Tourism',     'Hospitality & Tourism Jobs in Kenya'),
-    'health-jobs-in-kenya':           ('Health & Medicine',         'Health & Medical Jobs in Kenya'),
+    'hospital-jobs-in-kenya':         ('Health & Medicine',         'Health & Medical Jobs in Kenya'),
     'teaching-jobs-in-kenya':         ('Education & Teaching',      'Teaching Jobs in Kenya'),
     'sales-jobs-in-kenya':            ('Sales & Marketing',         'Sales & Marketing Jobs in Kenya'),
     'transport-jobs-in-kenya':        ('Transport & Logistics',     'Transport & Logistics Jobs in Kenya'),
     'security-jobs-in-kenya':         ('Security & Safety',         'Security & Safety Jobs in Kenya'),
+
+    
 }
 
 
@@ -449,4 +451,34 @@ def companies_index(request):
         'companies': companies,
         'total_companies': len(companies),
         'total_jobs': sum(company_counts.values()),
+    })
+# ============================================================
+# New Server-Rendered Pages (Clean URLs)
+# ============================================================
+
+def home_page(request):
+    """Serves the homepage."""
+    # We will create this template next
+    return render(request, 'jobs/home.html')
+
+def jobs_index(request):
+    """Serves the main jobs search page."""
+    # We will create this template next
+    return render(request, 'jobs/index.html')
+
+def guide_list_page(request):
+    """Serves the list of career guides (for SEO)."""
+    guides = Guide.objects.filter(is_published=True).order_by('-published_at')
+    return render(request, 'jobs/guide_list.html', {'guides': guides})
+
+def guide_detail_page(request, slug):
+    """Serves a single guide (for SEO)."""
+    guide = get_object_or_404(Guide, slug=slug, is_published=True)
+    
+    # Convert the markdown-like content to HTML
+    content_html = _render_full_description(guide.content)
+    
+    return render(request, 'jobs/guide_detail.html', {
+        'guide': guide,
+        'guide_content_html': content_html
     })
