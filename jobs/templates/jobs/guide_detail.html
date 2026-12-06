@@ -5,10 +5,16 @@
 
 {% block content %}
 <main style="max-width: 780px; margin: 0 auto; padding: 2.5rem 2rem 4rem; width: 100%; flex: 1;">
-  <a href="{% url 'guide_list' %}" style="display: inline-flex; align-items: center; gap: .5rem; color: #475569; font-size: .9rem; font-weight: 600; margin-bottom: 1.75rem; text-decoration: none;">
-    <i class="bi bi-arrow-left"></i> All guides
-  </a>
+      <a href="{% url 'guide_detail' guide.slug %}" style="background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; color: inherit; text-decoration: none; transition: transform .22s, box-shadow .22s;">
+      
+      {% if guide.cover_image %}
+      <div style="width: 100%; aspect-ratio: 16/9; overflow: hidden; background: #0f2b46;">
+        <img src="{{ guide.cover_image.url }}" alt="{{ guide.title }}" style="width: 100%; height: 100%; object-fit: cover;">
+      </div>
+      {% endif %}
 
+      <div style="padding: 1.35rem 1.4rem 1.25rem; display: flex; flex-direction: column; flex: 1;">
+      <!-- ... rest of the card content ... -->
   <div style="margin-bottom: 2rem;">
     <span style="display: inline-block; padding: .3rem .85rem; border-radius: 999px; background: #fef3c7; color: #d97706; font-size: .7rem; font-weight: 800; text-transform: uppercase; margin-bottom: 1rem;">{{ guide.category }}</span>
     <h1 style="font-size: clamp(1.75rem, 3.4vw, 2.35rem); margin: 0 0 1.25rem; line-height: 1.15; color: #0b1220;">{{ guide.title }}</h1>
