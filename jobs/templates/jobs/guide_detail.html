@@ -4,31 +4,124 @@
 {% block description %}{{ guide.excerpt }}{% endblock %}
 
 {% block content %}
-<main style="max-width: 780px; margin: 0 auto; padding: 2.5rem 2rem 4rem; width: 100%; flex: 1;">
-      <a href="{% url 'guide_detail' guide.slug %}" style="background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; color: inherit; text-decoration: none; transition: transform .22s, box-shadow .22s;">
-      
+<main style="max-width: 1200px; margin: 0 auto; padding: 3rem 1.5rem 5rem; width: 100%; flex: 1;">
+  
+  <!-- Back Link -->
+  <a href="{% url 'guide_list' %}" style="display: inline-flex; align-items: center; gap: .5rem; color: #475569; font-size: .9rem; font-weight: 600; margin-bottom: 2rem; text-decoration: none;">
+    <i class="bi bi-arrow-left"></i> Back to all guides
+  </a>
+
+  <div style="display: grid; grid-template-columns: 1fr 340px; gap: 3rem; align-items: start;">
+    
+    <!-- LEFT COLUMN: Main Article -->
+    <article>
+      <!-- Article Header -->
+      <div style="margin-bottom: 2.5rem;">
+        <span style="display: inline-block; padding: .35rem .9rem; border-radius: 999px; background: #fef3c7; color: #d97706; font-size: .75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1.25rem;">
+          {{ guide.category }}
+        </span>
+        
+        <h1 style="font-size: clamp(2rem, 4vw, 2.75rem); margin: 0 0 1.5rem; line-height: 1.2; color: #0b1220; font-weight: 800; letter-spacing: -0.02em;">
+          {{ guide.title }}
+        </h1>
+        
+        <div style="display: flex; gap: 1.5rem; flex-wrap: wrap; color: #64748b; font-size: .9rem; padding-bottom: 2rem; border-bottom: 1px solid #e5e7eb;">
+          <span style="display: flex; align-items: center; gap: 0.4rem;">
+            <i class="bi bi-person-circle" style="color: #f59e0b;"></i> {{ guide.author }}
+          </span>
+          <span style="display: flex; align-items: center; gap: 0.4rem;">
+            <i class="bi bi-calendar3" style="color: #f59e0b;"></i> {{ guide.published_at|date:"jS F Y" }}
+          </span>
+          <span style="display: flex; align-items: center; gap: 0.4rem;">
+            <i class="bi bi-clock" style="color: #f59e0b;"></i> {{ guide.read_minutes }} min read
+          </span>
+        </div>
+      </div>
+
+      <!-- Cover Image -->
       {% if guide.cover_image %}
-      <div style="width: 100%; aspect-ratio: 16/9; overflow: hidden; background: #0f2b46;">
+      <div style="width: 100%; aspect-ratio: 16/9; border-radius: 16px; margin-bottom: 3rem; overflow: hidden; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1);">
         <img src="{{ guide.cover_image.url }}" alt="{{ guide.title }}" style="width: 100%; height: 100%; object-fit: cover;">
       </div>
       {% endif %}
 
-      <div style="padding: 1.35rem 1.4rem 1.25rem; display: flex; flex-direction: column; flex: 1;">
-      <!-- ... rest of the card content ... -->
-  <div style="margin-bottom: 2rem;">
-    <span style="display: inline-block; padding: .3rem .85rem; border-radius: 999px; background: #fef3c7; color: #d97706; font-size: .7rem; font-weight: 800; text-transform: uppercase; margin-bottom: 1rem;">{{ guide.category }}</span>
-    <h1 style="font-size: clamp(1.75rem, 3.4vw, 2.35rem); margin: 0 0 1.25rem; line-height: 1.15; color: #0b1220;">{{ guide.title }}</h1>
-    <div style="display: flex; gap: 1.5rem; flex-wrap: wrap; color: #64748b; font-size: .88rem; padding-bottom: 1.5rem; border-bottom: 1px solid #e5e7eb;">
-      <span><i class="bi bi-person-fill" style="color: #f59e0b;"></i> {{ guide.author }}</span>
-      <span><i class="bi bi-calendar3" style="color: #f59e0b;"></i> {{ guide.published_at|date:"jS F Y" }}</span>
-      <span><i class="bi bi-clock" style="color: #f59e0b;"></i> {{ guide.read_minutes }} min read</span>
+      <!-- Article Content -->
+      <div style="font-size: 1.15rem; line-height: 1.9; color: #334155;">
+        {{ guide_content_html|safe }}
+      </div>
+
+      <!-- Call to Action (Bottom of Article) -->
+      <div style="margin-top: 4rem; padding: 2rem; background: #f8fafc; border-radius: 12px; border: 1px solid #e2e8f0; text-align: center;">
+        <h3 style="margin: 0 0 1rem; color: #0b1220; font-size: 1.25rem;">Ready to find your next job?</h3>
+        <p style="color: #475569; margin-bottom: 1.5rem;">Browse hundreds of verified Kenyan vacancies on our job board.</p>
+        <a href="https://www.wera-iko.co.ke/index.html" style="display: inline-block; background: #f59e0b; color: white; padding: 0.75rem 1.5rem; border-radius: 8px; text-decoration: none; font-weight: bold;">Browse Jobs Now</a>
+      </div>
+    </article>
+
+    <!-- RIGHT COLUMN: Sidebar -->
+    <aside style="position: sticky; top: 100px; display: flex; flex-direction: column; gap: 1.5rem;">
+      
+      <!-- Widget 1: Job Search -->
+      <div style="background: #0f2b46; padding: 1.5rem; border-radius: 12px; color: white;">
+        <h3 style="font-size: 1.1rem; margin: 0 0 0.5rem; font-weight: 800;">Find Your Next Job</h3>
+        <p style="font-size: 0.85rem; color: #cbd5e1; margin-bottom: 1rem;">Thousands of Kenyan jobs updated daily.</p>
+        <a href="https://www.wera-iko.co.ke/index.html" style="display: block; background: #f59e0b; color: white; text-align: center; padding: 0.6rem; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 0.9rem;">
+          Search Jobs Now
+        </a>
+      </div>
+
+      <!-- Widget 2: Trending Categories -->
+      <div style="background: #fff; padding: 1.5rem; border-radius: 12px; border: 1px solid #e5e7eb;">
+        <h3 style="font-size: 1.1rem; margin: 0 0 1rem; color: #0b1220; font-weight: 800;">Top Job Categories</h3>
+        <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.75rem;">
+          <li><a href="https://www.wera-iko.co.ke/jobs/category/ict-jobs-in-kenya/" style="color: #475569; text-decoration: none; font-weight: 500; display: flex; justify-content: space-between;"><span>Technology & IT</span> <i class="bi bi-chevron-right" style="font-size:0.8rem;"></i></a></li>
+          <li><a href="https://www.wera-iko.co.ke/jobs/category/business-jobs-in-kenya/" style="color: #475569; text-decoration: none; font-weight: 500; display: flex; justify-content: space-between;"><span>Business & Admin</span> <i class="bi bi-chevron-right" style="font-size:0.8rem;"></i></a></li>
+          <li><a href="https://www.wera-iko.co.ke/jobs/category/health-jobs-in-kenya/" style="color: #475569; text-decoration: none; font-weight: 500; display: flex; justify-content: space-between;"><span>Health & Medicine</span> <i class="bi bi-chevron-right" style="font-size:0.8rem;"></i></a></li>
+          <li><a href="https://www.wera-iko.co.ke/jobs/category/engineering-jobs-in-kenya/" style="color: #475569; text-decoration: none; font-weight: 500; display: flex; justify-content: space-between;"><span>Engineering</span> <i class="bi bi-chevron-right" style="font-size:0.8rem;"></i></a></li>
+        </ul>
+      </div>
+
+      <!-- Widget 3: Popular Locations -->
+      <div style="background: #fff; padding: 1.5rem; border-radius: 12px; border: 1px solid #e5e7eb;">
+        <h3 style="font-size: 1.1rem; margin: 0 0 1rem; color: #0b1220; font-weight: 800;">Jobs by Location</h3>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+          <a href="https://www.wera-iko.co.ke/jobs/location/nairobi-jobs/" style="background: #f1f5f9; color: #334155; text-decoration: none; padding: 0.4rem 0.8rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600;">Nairobi</a>
+          <a href="https://www.wera-iko.co.ke/jobs/location/mombasa-jobs/" style="background: #f1f5f9; color: #334155; text-decoration: none; padding: 0.4rem 0.8rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600;">Mombasa</a>
+          <a href="https://www.wera-iko.co.ke/jobs/location/kisumu-jobs/" style="background: #f1f5f9; color: #334155; text-decoration: none; padding: 0.4rem 0.8rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600;">Kisumu</a>
+          <a href="https://www.wera-iko.co.ke/jobs/location/nakuru-jobs/" style="background: #f1f5f9; color: #334155; text-decoration: none; padding: 0.4rem 0.8rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600;">Nakuru</a>
+          <a href="https://www.wera-iko.co.ke/jobs/location/eldoret-jobs/" style="background: #f1f5f9; color: #334155; text-decoration: none; padding: 0.4rem 0.8rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600;">Eldoret</a>
+        </div>
+      </div>
+
+    </aside>
+
+  </div> <!-- End of the two-column grid -->
+
+  <!-- BROWSE OTHER GUIDES SECTION -->
+  {% if other_guides %}
+  <div style="margin-top: 5rem; padding-top: 3rem; border-top: 2px solid #e5e7eb;">
+    <h2 style="font-size: 1.5rem; font-weight: 800; color: #0b1220; margin-bottom: 1.5rem;">Browse Other Guides</h2>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem;">
+      {% for other in other_guides %}
+      <a href="{% url 'guide_detail' other.slug %}" style="background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; color: inherit; text-decoration: none; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); transition: transform .2s;">
+        
+        {% if other.cover_image %}
+        <div style="width: 100%; height: 180px; overflow: hidden; background: #0f2b46;">
+          <img src="{{ other.cover_image.url }}" alt="{{ other.title }}" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        {% endif %}
+        
+        <div style="padding: 1.25rem; display: flex; flex-direction: column; flex: 1;">
+          <span style="display: inline-block; font-size: .7rem; font-weight: 800; color: #d97706; text-transform: uppercase; margin-bottom: 0.5rem;">{{ other.category }}</span>
+          <h4 style="font-size: 1.1rem; font-weight: 800; color: #0b1220; margin: 0 0 0.5rem; line-height: 1.3;">{{ other.title }}</h4>
+          <p style="color: #64748b; font-size: 0.85rem; margin: 0;">{{ other.read_minutes }} min read</p>
+        </div>
+      </a>
+      {% endfor %}
     </div>
   </div>
- <div style="width: 100%; aspect-ratio: 16/9; border-radius: 14px; margin: 2rem 0; overflow: hidden;">
-    <img src="{{ guide.cover_image.url }}" alt="{{ guide.title }}" style="width: 100%; height: 100%; object-fit: cover;">
-  </div>
-  <div style="font-size: 1.02rem; line-height: 1.8; color: #475569;">
-    {{ guide_content_html|safe }}
-  </div>
+  {% endif %}
+
 </main>
 {% endblock %}

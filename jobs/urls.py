@@ -15,7 +15,8 @@ urlpatterns = [
     path('jobs/category/<slug:slug>/', views.category_jobs, name='category_jobs'),
     path('jobs/location/<slug:slug>/', views.location_jobs, name='location_jobs'),
     path('companies/', views.companies_index, name='companies_index'),
-    path('companies/<slug:slug>/', views.company_jobs, name='company_jobs'),
+    path('companies/industry/<slug:industry_slug>/', views.companies_by_industry, name='companies_by_industry'),
+    path('companies/<slug:slug>/', views.company_detail, name='company_detail'),
 
     # NEW: Guides Backend (For SEO & AdSense)
     path('guides/', views.guide_list_page, name='guide_list'),

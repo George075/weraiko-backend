@@ -1,0 +1,139 @@
+{% extends "jobs/base.html" %}
+
+{% block title %}{{ company.name }} | Weraiko Kenya{% endblock %}
+{% block description %}{{ company.brief_description }}{% endblock %}
+
+{% block content %}
+<main style="max-width: 1200px; margin: 0 auto; padding: 2rem 1.5rem 4rem; width: 100%; flex: 1;">
+
+  <!-- Back Link -->
+  <a href="{% url 'companies_index' %}" style="display: inline-flex; align-items: center; gap: .5rem; color: #475569; font-size: .9rem; font-weight: 600; margin-bottom: 2rem; text-decoration: none;">
+    <i class="bi bi-arrow-left"></i> Back to Directory
+  </a>
+
+  <!-- Company Header Card -->
+  <div style="background: #fff; border: 1px solid #e5e7eb; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); margin-bottom: 2rem;">
+    <div style="background: linear-gradient(135deg, #0f2b46 0%, #143b5c 100%); height: 120px;"></div>
+    
+    <div style="padding: 0 2rem 2rem; position: relative;">
+      <!-- Logo -->
+      <div style="width: 120px; height: 120px; border-radius: 16px; background: #fff; border: 4px solid #fff; box-shadow: 0 4px 10px rgba(0,0,0,0.1); margin-top: -60px; display: flex; align-items: center; justify-content: center; overflow: hidden; margin-bottom: 1.5rem;">
+        {% if company.logo %}
+          <img src="{{ company.logo.url }}" alt="{{ company.name }}" style="width: 100%; height: 100%; object-fit: contain;">
+        {% else %}
+          <span style="font-size: 3rem; font-weight: 800; color: #94a3b8;">{{ company.name|first|upper }}</span>
+        {% endif %}
+      </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem;">
+        <div>
+          <h1 style="font-size: 2.25rem; font-weight: 800; color: #0b1220; margin: 0 0 0.5rem;">{{ company.name }}</h1>
+          <div style="display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; color: #64748b; font-size: 0.95rem;">
+            <span><i class="bi bi-building" style="color: #f59e0b;"></i> {{ company.industry }}</span>
+            {% if company.location %}
+            <span><i class="bi bi-geo-alt" style="color: #f59e0b;"></i> {{ company.location }}</span>
+            {% endif %}
+            {% if company.year_established %}
+            <span><i class="bi bi-calendar3" style="color: #f59e0b;"></i> Est. {{ company.year_established }}</span>
+            {% endif %}
+          </div>
+        </div>
+
+        <!-- Claim Button -->
+        <div>
+          {% if not company.is_claimed %}
+          <a href="mailto:hello@wera-iko.co.ke?subject=Claim Business Profile: {{ company.name }}" style="display: inline-block; background: #f1f5f9; color: #334155; padding: 0.6rem 1.2rem; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.9rem; border: 1px solid #cbd5e1;">
+            <i class="bi bi-patch-check"></i> Claim this Business
+          </a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Two Column Layout -->
+  <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; align-items: start;">
+    
+    <!-- Left Column: About -->
+    <div style="background: #fff; border: 1px solid #e5e7eb; border-radius: 16px; padding: 2rem;">
+      <h2 style="font-size: 1.5rem; font-weight: 800; color: #0b1220; margin: 0 0 1rem;">About {{ company.name }}</h2>
+      
+      {% if company.description %}
+        <div style="font-size: 1rem; line-height: 1.8; color: #334155;">
+          {{ company.description|linebreaks }}
+        </div>
+      {% else %}
+        <p style="color: #64748b; font-style: italic;">No detailed description provided yet.</p>
+      {% endif %}
+
+      <!-- Map Embed -->
+      {% if company.map_link %}
+      <div style="margin-top: 2.5rem;">
+        <h3 style="font-size: 1.2rem; font-weight: 800; color: #0b1220; margin: 0 0 1rem;">Location</h3>
+        <div style="width: 100%; height: 300px; border-radius: 12px; overflow: hidden; border: 1px solid #e5e7eb;">
+          <iframe src="{{ company.map_link }}" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+      {% endif %}
+    </div>
+
+    <!-- Right Column: Contact & Jobs -->
+    <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+      
+      <!-- Contact Widget -->
+      <div style="background: #fff; border: 1px solid #e5e7eb; border-radius: 16px; padding: 1.5rem;">
+        <h3 style="font-size: 1.1rem; font-weight: 800; color: #0b1220; margin: 0 0 1rem;">Contact Info</h3>
+        <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 1rem; font-size: 0.95rem;">
+          {% if company.physical_address %}
+          <li style="display: flex; gap: 0.75rem; align-items: flex-start;">
+            <i class="bi bi-geo-alt-fill" style="color: #f59e0b; margin-top: 0.2rem;"></i>
+            <span style="color: #475569;">{{ company.physical_address }}</span>
+          </li>
+          {% endif %}
+          
+          {% if company.contact_phone %}
+          <li style="display: flex; gap: 0.75rem; align-items: flex-start;">
+            <i class="bi bi-telephone-fill" style="color: #f59e0b; margin-top: 0.2rem;"></i>
+            <span style="color: #475569;">{{ company.contact_phone }}</span>
+          </li>
+          {% endif %}
+
+          {% if company.contact_email %}
+          <li style="display: flex; gap: 0.75rem; align-items: flex-start;">
+            <i class="bi bi-envelope-fill" style="color: #f59e0b; margin-top: 0.2rem;"></i>
+            <a href="mailto:{{ company.contact_email }}" style="color: #475569; text-decoration: none;">{{ company.contact_email }}</a>
+          </li>
+          {% endif %}
+
+          {% if company.website %}
+          <li style="display: flex; gap: 0.75rem; align-items: flex-start;">
+            <i class="bi bi-globe" style="color: #f59e0b; margin-top: 0.2rem;"></i>
+            <a href="{{ company.website }}" target="_blank" style="color: #475569; text-decoration: none;">Visit Website</a>
+          </li>
+          {% endif %}
+        </ul>
+      </div>
+
+      <!-- Open Jobs Widget -->
+      <div style="background: #fff; border: 1px solid #e5e7eb; border-radius: 16px; padding: 1.5rem;">
+        <h3 style="font-size: 1.1rem; font-weight: 800; color: #0b1220; margin: 0 0 1rem;">Open Jobs at {{ company.name }}</h3>
+        
+        {% if active_jobs %}
+          <div style="display: flex; flex-direction: column; gap: 1rem;">
+            {% for job in active_jobs %}
+            <a href="{% url 'job_page' job.slug %}" style="display: block; padding-bottom: 1rem; border-bottom: 1px solid #f1f5f9; text-decoration: none;">
+              <h4 style="font-size: 1rem; font-weight: 700; color: #0b1220; margin: 0 0 0.25rem;">{{ job.title }}</h4>
+              <p style="font-size: 0.8rem; color: #64748b; margin: 0;"><i class="bi bi-geo-alt"></i> {{ job.location }}</p>
+            </a>
+            {% endfor %}
+          </div>
+        {% else %}
+          <p style="color: #64748b; font-size: 0.9rem;">No active job openings right now. Check back later!</p>
+        {% endif %}
+      </div>
+
+    </div>
+  </div>
+
+</main>
+{% endblock %}

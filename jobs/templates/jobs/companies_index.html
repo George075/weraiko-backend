@@ -1,137 +1,123 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Companies Hiring in Kenya | Weraiko</title>
-<meta name="description" content="Browse {{ total_companies }} companies hiring in Kenya with {{ total_jobs }} active job openings. Free to apply.">
-<link rel="canonical" href="https://www.wera-iko.co.ke/companies/">
-<meta name="robots" content="index, follow">
-<link rel="icon" href="https://www.wera-iko.co.ke/images/weraikologo.png">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-<style>
-:root{--ink:#0b1220;--steel:#475569;--mist:#f6f7fb;--paper:#fff;--line:#e5e7eb;--amber:#f59e0b;--amber-dark:#d97706;--amber-soft:#fef3c7;--deep:#0f2b46;--deep-2:#143b5c;}
-*{box-sizing:border-box;}
-body{font-family:'Inter',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--mist);color:#1e293b;margin:0;min-height:100vh;display:flex;flex-direction:column;font-size:15px;line-height:1.65;}
-a{text-decoration:none;color:inherit;}
-h1,h2,h3{font-weight:800;letter-spacing:-.025em;color:var(--ink);line-height:1.15;}
-.btn{display:inline-flex;align-items:center;gap:.45rem;padding:.65rem 1.15rem;border-radius:10px;font-weight:600;font-size:.9rem;border:1px solid transparent;text-decoration:none;}
-.btn-sm{padding:.45rem .9rem;font-size:.82rem;border-radius:8px;}
-.btn-amber{background:var(--amber);color:#fff;}
-.btn-ghost{background:transparent;border:1px solid var(--line);color:#475569;}
-.topbar{background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:1200;}
-.topbar-inner{max-width:1280px;margin:0 auto;padding:0 2rem;height:68px;display:flex;align-items:center;gap:1.5rem;}
-.topbar .logo img{height:36px;display:block;}
-.topbar .nav-links{display:flex;gap:1.75rem;font-size:.9rem;font-weight:600;color:var(--steel);}
-.topbar .nav-links a{padding:.35rem 0;border-bottom:2px solid transparent;}
-.topbar .nav-links a:hover{color:var(--ink);}
-.topbar .nav-actions{margin-left:auto;display:flex;gap:.5rem;align-items:center;}
-@media (max-width:900px){.topbar-inner{padding:0 1rem;}.topbar .nav-links{display:none;}}
-.hero{background:radial-gradient(900px 400px at 80% 20%, rgba(245,158,11,.12), transparent 60%),linear-gradient(180deg,var(--deep) 0%,var(--deep-2) 100%);color:#fff;padding:3.5rem 2rem 3rem;text-align:center;}
-.hero h1{color:#fff;font-size:clamp(1.75rem,4vw,2.75rem);margin:0 auto .9rem;max-width:800px;}
-.hero p{color:rgba(255,255,255,.78);font-size:1.05rem;max-width:640px;margin:0 auto 1.75rem;}
-.hero .stats{display:inline-flex;gap:2rem;padding:.75rem 1.5rem;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:999px;}
-.hero .stats div{text-align:center;}
-.hero .stats strong{display:block;color:#fff;font-size:1.5rem;line-height:1;}
-.hero .stats span{color:rgba(255,255,255,.7);font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;font-weight:700;}
-.container{max-width:1280px;margin:0 auto;padding:2.5rem 2rem 4rem;width:100%;flex:1;}
-@media (max-width:900px){.container{padding:1.5rem 1rem 3rem;}.hero{padding:2.5rem 1.25rem 2rem;}}
-.companies-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.15rem;}
-.company-card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:1.5rem;display:flex;align-items:center;gap:1rem;transition:transform .22s,box-shadow .22s,border-color .22s;}
-.company-card:hover{transform:translateY(-3px);box-shadow:0 20px 40px -14px rgba(15,43,70,.15);border-color:rgba(245,158,11,.5);}
-.company-badge{width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,var(--deep),var(--deep-2));color:#fff;font-weight:800;font-size:1.4rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
-.company-info{flex:1;min-width:0;}
-.company-info h3{font-size:1rem;margin:0 0 .2rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-.company-info p{color:var(--muted);font-size:.82rem;margin:0;}
-.site-foot{background:var(--deep);color:rgba(255,255,255,.7);padding:3rem 2rem 1.5rem;text-align:center;font-size:.85rem;}
-</style>
-</head>
-<body>
+{% extends "jobs/base.html" %}
 
-<div class="topbar">
-  <div class="topbar-inner">
-    <a href="https://www.wera-iko.co.ke/home.html" class="logo">
-      <img src="https://www.wera-iko.co.ke/images/weraikologo.png" alt="Weraiko">
-    </a>
-    <nav class="nav-links">
-      <a href="https://www.wera-iko.co.ke/home.html">Home</a>
-      <a href="https://www.wera-iko.co.ke/index.html">Jobs</a>
-      <a href="/companies/" class="active">Companies</a>
-    </nav>
-    <div class="nav-actions">
-      <a href="https://www.wera-iko.co.ke/index.html" class="btn btn-amber btn-sm">
-        <i class="bi bi-briefcase"></i> Browse Jobs
-      </a>
-    </div>
-  </div>
-</div>
+{% block title %}Business Directory & Companies in Kenya | Weraiko{% endblock %}
 
-<section class="hero">
-  <h1>Top Companies Hiring in Kenya Today</h1>
-  <p>Browse {{ total_companies }} active employers with {{ total_jobs }} open job vacancies.</p>
-  <div class="stats">
-    <div>
-      <strong>{{ total_companies }}</strong>
-      <span>Companies</span>
-    </div>
-    <div>
-      <strong>{{ total_jobs }}</strong>
-      <span>Jobs</span>
-    </div>
-  </div>
+{% block content %}
+<section style="background: linear-gradient(180deg, #0f2b46 0%, #143b5c 100%); padding: 4rem 1.5rem; color: #fff; text-align: center;">
+  <h1 style="font-size: clamp(2rem, 4vw, 3rem); margin: 0 0 1rem; color: #fff;">Kenya Business Directory</h1>
+  <p style="color: rgba(255,255,255,.8); font-size: 1.1rem; max-width: 600px; margin: 0 auto;">
+    Discover {{ total_companies }} organizations, institutions, and companies hiring in Kenya.
+  </p>
 </section>
 
-<main class="container">
-  <div class="companies-grid">
-    {% for c in companies %}
-    <a href="/companies/{{ c.slug }}/" class="company-card">
-      <div class="company-badge">{{ c.name|slice:":1"|upper }}</div>
-      <div class="company-info">
-        <h3>{{ c.name }}</h3>
-        <p>{{ c.count }} open {{ c.count|pluralize:"role,roles" }}</p>
+<main style="max-width: 1200px; margin: 0 auto; padding: 3rem 1.5rem; width: 100%;">
+  
+  <!-- Company Grid -->
+  <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem;">
+    {% for company in companies %}
+    <a href="{% url 'company_detail' company.slug %}" style="background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 1.5rem; display: flex; align-items: flex-start; gap: 1rem; text-decoration: none; color: inherit; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); transition: transform 0.2s, box-shadow 0.2s;">
+      
+      <!-- Logo Section -->
+      <div style="flex-shrink: 0; width: 60px; height: 60px; border-radius: 10px; background: #f8fafc; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: center; overflow: hidden;">
+        {% if company.logo %}
+          <img src="{{ company.logo.url }}" alt="{{ company.name }}" style="width: 100%; height: 100%; object-fit: contain;">
+        {% else %}
+          <span style="font-size: 1.5rem; font-weight: 800; color: #94a3b8;">{{ company.name|first|upper }}</span>
+        {% endif %}
+      </div>
+
+      <!-- Info Section -->
+      <div style="flex: 1; min-width: 0;">
+        <h3 style="font-size: 1.1rem; font-weight: 800; color: #0b1220; margin: 0 0 0.25rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+          {{ company.name }}
+        </h3>
+        
+        <p style="font-size: 0.75rem; color: #d97706; font-weight: 700; text-transform: uppercase; margin: 0 0 0.5rem;">
+          {{ company.industry }}
+        </p>
+
+        {% if company.brief_description %}
+        <p style="font-size: 0.85rem; color: #64748b; margin: 0 0 0.75rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.4;">
+          {{ company.brief_description }}
+        </p>
+        {% endif %}
+
+        <div style="display: flex; align-items: center; gap: 0.5rem;">
+          {% if company.open_jobs > 0 %}
+            <span style="background: #dcfce7; color: #166534; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700;">
+              {{ company.open_jobs }} open role{{ company.open_jobs|pluralize }}
+            </span>
+          {% else %}
+            <span style="background: #f1f5f9; color: #64748b; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 600;">
+              Directory Listing
+            </span>
+          {% endif %}
+        </div>
       </div>
     </a>
     {% empty %}
-    <div style="grid-column:1/-1;text-align:center;padding:3rem;color:var(--muted);">
-      <i class="bi bi-building" style="font-size:3rem;display:block;margin-bottom:1rem;"></i>
-      <p>No companies with active jobs yet.</p>
+    <div style="grid-column: 1/-1; text-align: center; padding: 4rem 1rem; background: #fff; border-radius: 12px;">
+      <i class="bi bi-building" style="font-size: 3rem; color: #cbd5e1;"></i>
+      <h3 style="margin-top: 1rem; color: #0b1220;">No companies listed yet</h3>
+      <p style="color: #64748b;">Check back soon as we add more Kenyan businesses.</p>
     </div>
     {% endfor %}
   </div>
 
-  {# ---------- PAGINATION (optional — shows only if view paginates) ---------- #}
-  {% if page_obj and page_obj.paginator.num_pages > 1 %}
-  <div style="display:flex;justify-content:center;align-items:center;gap:.5rem;margin-top:2.5rem;flex-wrap:wrap;">
+  <!-- PAGINATION -->
+  {% if page_obj.has_other_pages %}
+  <div style="display: flex; justify-content: center; align-items: center; gap: 1rem; margin-top: 3rem; flex-wrap: wrap;">
+    
     {% if page_obj.has_previous %}
-      <a href="?page={{ page_obj.previous_page_number }}" style="padding:.6rem 1rem;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font-weight:600;">
+      <a href="?page={{ page_obj.previous_page_number }}" style="padding: 0.6rem 1.2rem; border: 1px solid #e5e7eb; border-radius: 8px; background: #fff; color: #334155; text-decoration: none; font-weight: 600; font-size: 0.9rem;">
         <i class="bi bi-chevron-left"></i> Previous
       </a>
     {% else %}
-      <span style="padding:.6rem 1rem;border:1px solid var(--line);border-radius:8px;background:#f6f7fb;color:#94a3b8;font-weight:600;">
+      <span style="padding: 0.6rem 1.2rem; border: 1px solid #f1f5f9; border-radius: 8px; background: #f8fafc; color: #94a3b8; font-weight: 600; font-size: 0.9rem;">
         <i class="bi bi-chevron-left"></i> Previous
       </span>
     {% endif %}
 
-    <span style="padding:.6rem 1.1rem;color:#64748b;font-weight:600;">
-      Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+    <span style="font-size: 0.95rem; font-weight: 600; color: #475569;">
+      Page {{ page_obj.number }} of {{ paginator.num_pages }}
     </span>
 
     {% if page_obj.has_next %}
-      <a href="?page={{ page_obj.next_page_number }}" style="padding:.6rem 1rem;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font-weight:600;">
+      <a href="?page={{ page_obj.next_page_number }}" style="padding: 0.6rem 1.2rem; border: 1px solid #e5e7eb; border-radius: 8px; background: #fff; color: #334155; text-decoration: none; font-weight: 600; font-size: 0.9rem;">
         Next <i class="bi bi-chevron-right"></i>
       </a>
     {% else %}
-      <span style="padding:.6rem 1rem;border:1px solid var(--line);border-radius:8px;background:#f6f7fb;color:#94a3b8;font-weight:600;">
+      <span style="padding: 0.6rem 1.2rem; border: 1px solid #f1f5f9; border-radius: 8px; background: #f8fafc; color: #94a3b8; font-weight: 600; font-size: 0.9rem;">
         Next <i class="bi bi-chevron-right"></i>
       </span>
     {% endif %}
+    
   </div>
   {% endif %}
+
+  <!-- EXPLORE BY INDUSTRY SECTION (At the bottom) -->
+  <div style="margin-top: 5rem; padding-top: 3rem; border-top: 1px solid #e5e7eb;">
+    <h2 style="font-size: 1.5rem; font-weight: 800; color: #0b1220; margin-bottom: 1.5rem;">Explore Companies by Industry</h2>
+    <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+      <a href="{% url 'companies_by_industry' 'banks-in-kenya' %}" style="background: #fff; border: 1px solid #e5e7eb; padding: 0.6rem 1.2rem; border-radius: 8px; text-decoration: none; color: #334155; font-weight: 600; font-size: 0.9rem;">Banks in Kenya</a>
+      <a href="{% url 'companies_by_industry' 'universities-in-kenya' %}" style="background: #fff; border: 1px solid #e5e7eb; padding: 0.6rem 1.2rem; border-radius: 8px; text-decoration: none; color: #334155; font-weight: 600; font-size: 0.9rem;">Universities</a>
+      <a href="{% url 'companies_by_industry' 'technology-companies-in-kenya' %}" style="background: #fff; border: 1px solid #e5e7eb; padding: 0.6rem 1.2rem; border-radius: 8px; text-decoration: none; color: #334155; font-weight: 600; font-size: 0.9rem;">Tech Companies</a>
+      <a href="{% url 'companies_by_industry' 'hospitals-in-kenya' %}" style="background: #fff; border: 1px solid #e5e7eb; padding: 0.6rem 1.2rem; border-radius: 8px; text-decoration: none; color: #334155; font-weight: 600; font-size: 0.9rem;">Hospitals</a>
+      <a href="{% url 'companies_by_industry' 'manufacturing-in-kenya' %}" style="background: #fff; border: 1px solid #e5e7eb; padding: 0.6rem 1.2rem; border-radius: 8px; text-decoration: none; color: #334155; font-weight: 600; font-size: 0.9rem;">Manufacturing</a>
+      <a href="{% url 'companies_by_industry' 'automotive-companies-in-kenya' %}" style="background: #fff; border: 1px solid #e5e7eb; padding: 0.6rem 1.2rem; border-radius: 8px; text-decoration: none; color: #334155; font-weight: 600; font-size: 0.9rem;">Automotive</a>
+      <a href="{% url 'companies_by_industry' 'law-firms-in-kenya' %}" style="background: #fff; border: 1px solid #e5e7eb; padding: 0.6rem 1.2rem; border-radius: 8px; text-decoration: none; color: #334155; font-weight: 600; font-size: 0.9rem;">Law Firms</a>
+      <a href="{% url 'companies_by_industry' 'ngos-in-kenya' %}" style="background: #fff; border: 1px solid #e5e7eb; padding: 0.6rem 1.2rem; border-radius: 8px; text-decoration: none; color: #334155; font-weight: 600; font-size: 0.9rem;">NGOs</a>
+      <a href="{% url 'companies_by_industry' 'supermarkets-in-kenya' %}" style="background: #fff; border: 1px solid #e5e7eb; padding: 0.6rem 1.2rem; border-radius: 8px; text-decoration: none; color: #334155; font-weight: 600; font-size: 0.9rem;">Supermarkets</a>
+      <a href="{% url 'companies_by_industry' 'vehicle-tracking-companies-in-kenya' %}" style="background: #fff; border: 1px solid #e5e7eb; padding: 0.6rem 1.2rem; border-radius: 8px; text-decoration: none; color: #334155; font-weight: 600; font-size: 0.9rem;">Vehicle Tracking</a>
+      <a href="{% url 'companies_by_industry' 'insurance-companies-in-kenya' %}" style="background: #fff; border: 1px solid #e5e7eb; padding: 0.6rem 1.2rem; border-radius: 8px; text-decoration: none; color: #334155; font-weight: 600; font-size: 0.9rem;">Insurance</a>
+      <a href="{% url 'companies_by_industry' 'pharmaceutical-companies-in-kenya' %}" style="background: #fff; border: 1px solid #e5e7eb; padding: 0.6rem 1.2rem; border-radius: 8px; text-decoration: none; color: #334155; font-weight: 600; font-size: 0.9rem;">Pharmaceuticals</a>
+      <a href="{% url 'companies_by_industry' 'logistics-companies-in-kenya' %}" style="background: #fff; border: 1px solid #e5e7eb; padding: 0.6rem 1.2rem; border-radius: 8px; text-decoration: none; color: #334155; font-weight: 600; font-size: 0.9rem;">Logistics</a>
+      <a href="{% url 'companies_by_industry' 'energy-companies-in-kenya' %}" style="background: #fff; border: 1px solid #e5e7eb; padding: 0.6rem 1.2rem; border-radius: 8px; text-decoration: none; color: #334155; font-weight: 600; font-size: 0.9rem;">Energy</a>
+      <a href="{% url 'companies_by_industry' 'media-companies-in-kenya' %}" style="background: #fff; border: 1px solid #e5e7eb; padding: 0.6rem 1.2rem; border-radius: 8px; text-decoration: none; color: #334155; font-weight: 600; font-size: 0.9rem;">Media</a>
+      <a href="{% url 'companies_by_industry' 'security-companies-in-kenya' %}" style="background: #fff; border: 1px solid #e5e7eb; padding: 0.6rem 1.2rem; border-radius: 8px; text-decoration: none; color: #334155; font-weight: 600; font-size: 0.9rem;">Security</a>
+      <a href="{% url 'companies_by_industry' 'government-agencies-in-kenya' %}" style="background: #fff; border: 1px solid #e5e7eb; padding: 0.6rem 1.2rem; border-radius: 8px; text-decoration: none; color: #334155; font-weight: 600; font-size: 0.9rem;">Government</a>
+    </div>
+  </div>
+
 </main>
-
-<footer class="site-foot">
-  &copy; Weraiko 2026 — Free Job Opportunities in kenya
-</footer>
-
-</body>
-</html>
+{% endblock %}

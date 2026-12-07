@@ -8,6 +8,20 @@ class OrganizationAdmin(admin.ModelAdmin):
     list_filter = ('is_active',)
     search_fields = ('name', 'contact_email')
     prepopulated_fields = {'slug': ('name',)}
+    fieldsets = (
+        ('Basic Info', {
+            'fields': ('name', 'slug', 'industry', 'logo', 'website', 'year_established')
+        }),
+        ('Details', {
+            'fields': ('brief_description', 'description')
+        }),
+        ('Contact & Location', {
+            'fields': ('contact_email', 'contact_phone', 'physical_address', 'location', 'map_link')
+        }),
+        ('Status', {
+            'fields': ('is_active', 'is_hiring', 'is_claimed')
+        }),
+    )
 
 
 @admin.register(AdminProfile)

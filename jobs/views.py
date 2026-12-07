@@ -11,6 +11,9 @@ from django.db.models import Q
 from django.utils.text import slugify
 import html as html_module
 import re
+from accounts.models import Organization
+from django.db.models import Count, Q
+
 
 from .models import Job, Application, Guide
 from .serializers import (
@@ -418,39 +421,88 @@ def company_jobs(request, slug):
     })
 
 def companies_index(request):
-    """Public index of all companies with active jobs: /companies/."""
-    all_jobs = Job.objects.filter(
-        is_active=True,
-        expires_at__gt=timezone.now(),
-    ).order_by('-posted_date')
+    """Public index of all companies in the directory with pagination."""
+    
+    # Fetch all active organizations
+    companies_list = Organization.objects.filter(is_active=True).annotate(
+        open_jobs=Count('jobs', filter=Q(jobs__is_active=True, jobs__expires_at__gt=timezone.now()))
+    ).order_by('-open_jobs', 'name')
 
-    company_counts = {}
-    company_display = {}
-    for job in all_jobs:
-        if not job.company:
-            continue
-        slug = _slugify_company(job.company)
-        if not slug:
-            continue
-        company_counts[slug] = company_counts.get(slug, 0) + 1
-        company_display[slug] = job.company
-
-    companies = [
-        {
-            'slug': slug,
-            'name': company_display[slug],
-            'count': company_counts[slug],
-        }
-        for slug in sorted(
-            company_counts,
-            key=lambda s: (-company_counts[s], company_display[s].lower()),
-        )
-    ]
+    # Set up Pagination (40 per page)
+    paginator = Paginator(companies_list, 40)
+    page_number = request.GET.get('page')
+    page_obj = paginator.get_page(page_number)
 
     return render(request, 'jobs/companies_index.html', {
+        'companies': page_obj,
+        'page_obj': page_obj,
+        'paginator': paginator,
+        'total_companies': companies_list.count(),
+        'total_jobs': Job.objects.filter(is_active=True, expires_at__gt=timezone.now()).count(),
+    })
+
+def company_detail(request, slug):
+    """Public profile page for a single company."""
+    company = get_object_or_404(Organization, slug=slug, is_active=True)
+    
+    # Get their active jobs
+    active_jobs = Job.objects.filter(
+        organization=company,
+        is_active=True, 
+        expires_at__gt=timezone.now()
+    ).order_by('-posted_date')
+
+    return render(request, 'jobs/company_detail.html', {
+        'company': company,
+        'active_jobs': active_jobs,
+    })
+
+def companies_by_industry(request, industry_slug):
+    """Show companies filtered by industry (e.g., Manufacturing)."""
+    # Convert slug (e.g., "manufacturing") back to title (e.g., "Manufacturing")
+    INDUSTRY_MAP = {
+        'manufacturing-in-kenya': 'Manufacturing',
+        'technology-companies-in-kenya': 'Technology & IT',
+        'telecommunications-in-kenya': 'Telecommunications',
+        'banks-in-kenya': 'Banking & Finance',
+        'insurance-companies-in-kenya': 'Insurance',
+        'universities-in-kenya': 'Education & Universities',
+        'hospitals-in-kenya': 'Healthcare & Hospitals',
+        'pharmaceutical-companies-in-kenya': 'Pharmaceuticals',
+        'ngos-in-kenya': 'NGO & Non-Profit',
+        'government-agencies-in-kenya': 'Government & Public Sector',
+        'retail-companies-in-kenya': 'Retail & E-commerce',
+        'supermarkets-in-kenya': 'Supermarkets & Grocery',
+        'hotels-in-kenya': 'Hospitality & Tourism',
+        'construction-companies-in-kenya': 'Construction & Real Estate',
+        'agricultural-companies-in-kenya': 'Agriculture & Agribusiness',
+        'automotive-companies-in-kenya': 'Automotive & Transport',
+        'vehicle-tracking-companies-in-kenya': 'Vehicle Tracking & Security',
+        'logistics-companies-in-kenya': 'Logistics & Supply Chain',
+        'law-firms-in-kenya': 'Legal & Professional Services',
+        'energy-companies-in-kenya': 'Energy & Utilities',
+        'media-companies-in-kenya': 'Media & Entertainment',
+        'security-companies-in-kenya': 'Security Services',
+    }
+
+    if industry_slug not in INDUSTRY_MAP:
+        raise Http404('Industry not found')
+
+    industry_name = INDUSTRY_MAP[industry_slug]
+    
+    # Fetch companies in this industry
+    companies = Organization.objects.filter(
+        is_active=True, 
+        industry=industry_name
+    ).annotate(
+        open_jobs=Count('jobs', filter=Q(jobs__is_active=True, jobs__expires_at__gt=timezone.now()))
+    ).order_by('-open_jobs', 'name')
+
+    return render(request, 'jobs/companies_by_industry.html', {
         'companies': companies,
-        'total_companies': len(companies),
-        'total_jobs': sum(company_counts.values()),
+        'industry_name': industry_name,
+        'total_companies': companies.count(),
+        'industry_slug': industry_slug,
     })
 # ============================================================
 # New Server-Rendered Pages (Clean URLs)
@@ -469,10 +521,14 @@ def guide_detail_page(request, slug):
     """Serves a single guide in HTML."""
     guide = get_object_or_404(Guide, slug=slug, is_published=True)
     
+    # Fetch 3 other guides to show at the bottom
+    other_guides = Guide.objects.filter(is_published=True).exclude(pk=guide.pk).order_by('-published_at')[:3]
+    
     # Convert the text content to HTML
     content_html = _render_full_description(guide.content)
     
     return render(request, 'jobs/guide_detail.html', {
         'guide': guide,
-        'guide_content_html': content_html
+        'guide_content_html': content_html,
+        'other_guides': other_guides,  # <--- We pass them here
     })

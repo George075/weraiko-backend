@@ -1,6 +1,7 @@
 from django.contrib import admin
 from .models import Job, Application, Guide
-
+from accounts.models import Organization
+from django.utils.text import slugify
 
 @admin.register(Job)
 class JobAdmin(admin.ModelAdmin):
@@ -49,6 +50,19 @@ class JobAdmin(admin.ModelAdmin):
             'fields': ('is_active', 'posted_date', 'expires_at', 'posted_by_email')
         }),
     )
+    def save_model(self, request, obj, form, change):
+        if not obj.organization and obj.company:
+            org, created = Organization.objects.get_or_create(
+                name=obj.company.strip(),
+                defaults={
+                    'brief_description': f'Employer in Kenya. View their open jobs on Weraiko.',
+                    'is_active': True,
+                    'is_hiring': True,
+                }
+            )
+            obj.organization = org
+            
+        super().save_model(request, obj, form, change)
 
 
 @admin.register(Application)
@@ -78,37 +92,3 @@ class GuideAdmin(admin.ModelAdmin):
             'classes': ('collapse',)
         }),
     )
-from .models import Job, Company # Import Company
-
-@admin.register(Company)
-class CompanyAdmin(admin.ModelAdmin):
-    list_display = ('name', 'slug', 'website')
-    search_fields = ('name',)
-    prepopulated_fields = {'slug': ('name',)}
-    readonly_fields = ('logo_preview',)
-
-    fieldsets = (
-        ('Basic Info', {
-            'fields': ('name', 'slug', 'website')
-        }),
-        ('SEO & Description', {
-            'fields': ('description',)
-        }),
-        ('Branding', {
-            'fields': ('logo', 'logo_preview'),
-            'description': 'Upload a company logo.'
-        }),
-    )
-
-    def logo_preview(self, obj):
-        if obj.logo:
-            return f'<img src="{obj.logo.url}" style="max-height: 100px; border-radius: 8px;" />'
-        return "No logo uploaded"
-    logo_preview.allow_tags = True
-    logo_preview.short_description = "Current Logo"
-    
-# Keep your existing JobAdmin
-@admin.register(Job)
-class JobAdmin(admin.ModelAdmin):
-    # ... your existing JobAdmin code ...
-    pass

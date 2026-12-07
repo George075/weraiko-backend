@@ -4,18 +4,59 @@ from django.utils.text import slugify
 
 
 class Organization(models.Model):
-    """A company / publisher that posts jobs on Weraiko."""
+    """A company / institution that posts jobs or is listed in the directory."""
+    
+    INDUSTRY_CHOICES = [
+        ('Manufacturing', 'Manufacturing'),
+        ('Technology & IT', 'Technology & IT'),
+        ('Telecommunications', 'Telecommunications'),
+        ('Banking & Finance', 'Banking & Finance'),
+        ('Insurance', 'Insurance'),
+        ('Education & Universities', 'Education & Universities'),
+        ('Healthcare & Hospitals', 'Healthcare & Hospitals'),
+        ('Pharmaceuticals', 'Pharmaceuticals'),
+        ('NGO & Non-Profit', 'NGO & Non-Profit'),
+        ('Government & Public Sector', 'Government & Public Sector'),
+        ('Retail & E-commerce', 'Retail & E-commerce'),
+        ('Supermarkets & Grocery', 'Supermarkets & Grocery'), # NEW
+        ('Hospitality & Tourism', 'Hospitality & Tourism'),
+        ('Construction & Real Estate', 'Construction & Real Estate'),
+        ('Agriculture & Agribusiness', 'Agriculture & Agribusiness'),
+        ('Automotive & Transport', 'Automotive & Transport'),
+        ('Vehicle Tracking & Security', 'Vehicle Tracking & Security'), # NEW
+        ('Logistics & Supply Chain', 'Logistics & Supply Chain'),
+        ('Legal & Professional Services', 'Legal & Professional Services'),
+        ('Energy & Utilities', 'Energy & Utilities'),
+        ('Media & Entertainment', 'Media & Entertainment'),
+        ('Security Services', 'Security Services'),
+        ('Mining & Natural Resources', 'Mining & Natural Resources'),
+        ('Other', 'Other'),
+    ]
+
     name = models.CharField(max_length=200, unique=True)
     slug = models.SlugField(max_length=220, unique=True, blank=True)
-    description = models.TextField(blank=True)
+    industry = models.CharField(max_length=100, choices=INDUSTRY_CHOICES, default='Other')
+    
+    description = models.TextField(blank=True, help_text="Long description of the company, what they do, and their history.")
+    brief_description = models.CharField(max_length=250, blank=True, help_text="A short 1-2 sentence summary for the directory cards.")
+    
     website = models.URLField(blank=True)
     logo = models.ImageField(upload_to='org_logos/', blank=True, null=True)
+    
     contact_email = models.EmailField(blank=True)
     contact_phone = models.CharField(max_length=30, blank=True)
-    is_active = models.BooleanField(
-        default=True,
-        help_text='Inactive organizations cannot have their jobs shown publicly.'
-    )
+    
+    # Location & Map Fields
+    physical_address = models.CharField(max_length=255, blank=True, help_text="e.g., Upper Hill, Nairobi")
+    location = models.CharField(max_length=120, blank=True, default="Nairobi, Kenya")
+    map_link = models.URLField(max_length=500, blank=True, help_text="Paste the Google Maps link here")
+    
+    year_established = models.PositiveIntegerField(null=True, blank=True)
+    
+    is_active = models.BooleanField(default=True)
+    is_claimed = models.BooleanField(default=False, help_text="Has the business claimed this profile?")
+    is_hiring = models.BooleanField(default=True, help_text="Are they currently posting jobs on Weraiko?")
+    
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:

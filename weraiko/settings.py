@@ -4,20 +4,22 @@ import cloudinary.api
 import dj_database_url
 from pathlib import Path
 from decouple import config
+import os
+import dj_database_url
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = config('SECRET_KEY', default='django-insecure-dev-only')
 CLOUDINARY_STORAGE = {
-    'CLOUD_NAME': config('CLOUDINARY_CLOUD_NAME', default=''),
-    'API_KEY': config('CLOUDINARY_API_KEY', default=''),
-    'API_SECRET': config('CLOUDINARY_API_SECRET', default=''),
+    'CLOUD_NAME': 'eilr2pdh',
+    'API_KEY': '272986243791827',
+    'API_SECRET': 'Qo7U9c8P0L9anUKDWIXX7nCTcfw',
 }
 
 cloudinary.config(
-    cloud_name=config('CLOUDINARY_CLOUD_NAME', default=''),
-    api_key=config('CLOUDINARY_API_KEY', default=''),
-    api_secret=config('CLOUDINARY_API_SECRET', default=''),
+    cloud_name='eilr2pdh',
+    api_key='272986243791827',
+    api_secret='Qo7U9c8P0L9anUKDWIXX7nCTcfw',
     secure=True,
 )
 DEBUG = False
@@ -84,17 +86,26 @@ AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator'},
     {'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator'},
 ]
-
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': os.environ.get('DB_NAME', 'weraiko_db'),
+        'USER': os.environ.get('DB_USER', 'weraiko_user'),
+        'PASSWORD': os.environ.get('DB_PASSWORD', 'odhiamboA1'),
+        'HOST': os.environ.get('DB_HOST', 'localhost'),
+        'PORT': os.environ.get('DB_PORT', '5432'),
+    }
+}
 LANGUAGE_CODE = 'en-us'
 TIME_ZONE = 'Africa/Nairobi'
 USE_I18N = True
 USE_TZ = True
 
-# ---------- Static & Media ----------
+#STATIC_ROOT = BASE_DIR / 'static'STATIC_ROOT = BASE ---------- Static & Media ----------
 
 
 STATIC_URL = 'static/'
-STATIC_ROOT = BASE_DIR / 'staticfiles'
+STATIC_ROOT = BASE_DIR / 'static'
 STATICFILES_STORAGE = 'django.contrib.staticfiles.storage.StaticFilesStorage'
 
 WHITENOISE_AUTOREFRESH = True
@@ -125,3 +136,30 @@ CORS_ALLOW_ALL_ORIGINS = True
 CORS_ALLOW_CREDENTIALS = False
 
 JOB_EXPIRATION_DAYS = 21
+CSRF_TRUSTED_ORIGINS = [
+    "https://api.wera-iko.co.ke",
+    "https://www.wera-iko.co.ke",
+    "https://wera-iko.co.ke",
+]
+
+# Tell Django it's behind a proxy (Cloudflare)
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'handlers': {
+        'file': {
+            'level': 'DEBUG',
+            'class': 'logging.FileHandler',
+            'filename': '/var/www/weraiko-backend/debug.log',
+        },
+    },
+    'loggers': {
+        'django': {
+            'handlers': ['file'],
+            'level': 'DEBUG',
+            'propagate': True,
+        },
+    },
+}
