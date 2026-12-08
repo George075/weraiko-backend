@@ -1,7 +1,9 @@
 from django.contrib import admin
 from .models import Job, Application, Guide
 from accounts.models import Organization
+from .models import Article
 from django.utils.text import slugify
+from .models import Route
 
 @admin.register(Job)
 class JobAdmin(admin.ModelAdmin):
@@ -92,3 +94,27 @@ class GuideAdmin(admin.ModelAdmin):
             'classes': ('collapse',)
         }),
     )
+@admin.register(Article)
+class ArticleAdmin(admin.ModelAdmin):
+    list_display = ('title', 'article_type', 'author', 'is_published', 'published_at')
+    list_filter = ('article_type', 'is_published', 'author')
+    search_fields = ('title', 'excerpt', 'content')
+    prepopulated_fields = {'slug': ('title',)}
+    readonly_fields = ('published_at', 'updated_at')
+    fieldsets = (
+        ('Basics', {
+            'fields': ('title', 'slug', 'article_type', 'author', 'is_published')
+        }),
+        ('Content', {
+            'fields': ('excerpt', 'cover_image', 'youtube_url', 'content')
+        }),
+        ('Timestamps', {
+            'fields': ('published_at', 'updated_at'),
+            'classes': ('collapse',)
+        }),
+    )
+@admin.register(Route)
+class RouteAdmin(admin.ModelAdmin):
+    list_display = ('from_location', 'to_location', 'county', 'created_at')
+    list_filter = ('county',)
+    search_fields = ('from_location', 'to_location')

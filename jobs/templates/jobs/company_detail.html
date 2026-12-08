@@ -54,7 +54,7 @@
   <!-- Two Column Layout -->
   <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; align-items: start;">
     
-    <!-- Left Column: About -->
+    <!-- Left Column: About & Map -->
     <div style="background: #fff; border: 1px solid #e5e7eb; border-radius: 16px; padding: 2rem;">
       <h2 style="font-size: 1.5rem; font-weight: 800; color: #0b1220; margin: 0 0 1rem;">About {{ company.name }}</h2>
       
@@ -70,7 +70,7 @@
       {% if company.map_link %}
       <div style="margin-top: 2.5rem;">
         <h3 style="font-size: 1.2rem; font-weight: 800; color: #0b1220; margin: 0 0 1rem;">Location</h3>
-        <div style="width: 100%; height: 300px; border-radius: 12px; overflow: hidden; border: 1px solid #e5e7eb;">
+        <div style="width: 100%; height: 350px; border-radius: 12px; overflow: hidden; border: 1px solid #e5e7eb;">
           <iframe src="{{ company.map_link }}" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div>
       </div>

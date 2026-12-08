@@ -21,4 +21,10 @@ urlpatterns = [
     # NEW: Guides Backend (For SEO & AdSense)
     path('guides/', views.guide_list_page, name='guide_list'),
     path('guides/<slug:slug>/', views.guide_detail_page, name='guide_detail'),
+    path('news/', views.news_list, name='news_list'),
+    path('blog/', views.blog_list, name='blog_list'),
+    path('news/<slug:slug>/', views.article_detail, name='article_detail'),
+    path('blog/<slug:slug>/', views.article_detail, name='article_detail_blog'),
+    path('how-to-get-there/', views.routes_index, name='routes_index'),
+    path('how-to-get-there/<int:pk>/', views.route_detail, name='route_detail'),
 ]

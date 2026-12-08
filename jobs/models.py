@@ -240,4 +240,103 @@ class Guide(models.Model):
     def __str__(self):
         return f'{self.title} ({self.category})'
 
+class Article(models.Model):
+    TYPE_CHOICES = [
+        ('NEWS', 'Labour & Employment News'),
+        ('BLOG', 'Personal Blog'),
+        ('VIDEO', 'Video / YouTube Post'),
+    ]
 
+    title = models.CharField(max_length=250)
+    slug = models.SlugField(max_length=280, unique=True, blank=True)
+    article_type = models.CharField(max_length=20, choices=TYPE_CHOICES, default='NEWS')
+    
+    excerpt = models.CharField(max_length=350, help_text="Short summary for the cards.")
+    content = models.TextField(help_text="Use ## for headings. Separate paragraphs with blank lines.")
+    
+    cover_image = models.ImageField(upload_to='articles/', blank=True, null=True)
+    youtube_url = models.URLField(blank=True, help_text="Optional: Paste YouTube link here.")
+    
+    author = models.CharField(max_length=120, default='George Okoth')
+    is_published = models.BooleanField(default=True)
+    published_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['-published_at']
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            from django.utils.text import slugify
+            base = slugify(self.title)[:260]
+            slug = base
+            n = 1
+            while Article.objects.filter(slug=slug).exclude(pk=self.pk).exists():
+                n += 1
+                slug = f'{base}-{n}'
+            self.slug = slug
+        super().save(*args, **kwargs)
+
+    def __str__(self):
+        return f'{self.title} ({self.get_article_type_display()})'
+
+class Route(models.Model):
+    COUNTY_CHOICES = [
+        ('Nairobi', 'Nairobi'),
+        ('Mombasa', 'Mombasa'),
+        ('Kisumu', 'Kisumu'),
+        ('Nakuru', 'Nakuru'),
+        ('Uasin Gishu', 'Uasin Gishu'),
+        ('Kiambu', 'Kiambu'),
+        ('Machakos', 'Machakos'),
+        # ... (Add all 47 counties here) ...
+    ]
+
+    from_location = models.CharField(max_length=200, help_text="e.g., CBD, Nairobi")
+    to_location = models.CharField(max_length=200, help_text="e.g., Kayole, Nairobi")
+    via_location = models.CharField(max_length=200, blank=True, help_text="Optional: e.g., Jogoo Road")
+    
+    county = models.CharField(max_length=100, choices=COUNTY_CHOICES, default='Nairobi')
+    
+    brief_description = models.CharField(max_length=250, help_text="Short description for the card.")
+    full_details = models.TextField(blank=True, help_text="Detailed instructions, matatu stages, fare estimates, etc.")
+    
+    created_at = models.DateTimeField(auto_now_add=True)
+    
+    class Meta:
+        ordering = ['-created_at']
+        verbose_name = 'Route'
+        verbose_name_plural = 'Routes'
+
+    def __str__(self):
+        return f"From {self.from_location} to {self.to_location}"
+class Route(models.Model):
+    COUNTY_CHOICES = [
+        ('Nairobi', 'Nairobi'),
+        ('Mombasa', 'Mombasa'),
+        ('Kisumu', 'Kisumu'),
+        ('Nakuru', 'Nakuru'),
+        ('Uasin Gishu', 'Uasin Gishu'),
+        ('Kiambu', 'Kiambu'),
+        ('Machakos', 'Machakos'),
+        # ... (Add all 47 counties here) ...
+    ]
+
+    from_location = models.CharField(max_length=200, help_text="e.g., CBD, Nairobi")
+    to_location = models.CharField(max_length=200, help_text="e.g., Kayole, Nairobi")
+    via_location = models.CharField(max_length=200, blank=True, help_text="Optional: e.g., Jogoo Road")
+    
+    county = models.CharField(max_length=100, choices=COUNTY_CHOICES, default='Nairobi')
+    
+    brief_description = models.CharField(max_length=250, help_text="Short description for the card.")
+    full_details = models.TextField(blank=True, help_text="Detailed instructions, matatu stages, fare estimates, etc.")
+    
+    created_at = models.DateTimeField(auto_now_add=True)
+    
+    class Meta:
+        ordering = ['-created_at']
+        verbose_name = 'Route'
+        verbose_name_plural = 'Routes'
+
+    def __str__(self):
+        return f"From {self.from_location} to {self.to_location}"

@@ -13,6 +13,7 @@ import html as html_module
 import re
 from accounts.models import Organization
 from django.db.models import Count, Q
+from .models import Route
 
 
 from .models import Job, Application, Guide
@@ -531,4 +532,72 @@ def guide_detail_page(request, slug):
         'guide': guide,
         'guide_content_html': content_html,
         'other_guides': other_guides,  # <--- We pass them here
+    })
+from .models import Article
+
+def news_list(request):
+    news = Article.objects.filter(is_published=True, article_type='NEWS').order_by('-published_at')
+    paginator = Paginator(news, 12)
+    page_obj = paginator.get_page(request.GET.get('page'))
+    return render(request, 'jobs/article_list.html', {
+        'articles': page_obj, 
+        'page_obj': page_obj,
+        'page_title': 'Labour & Employment News in Kenya',
+        'page_subtitle': 'Stay updated with the latest news on jobs, salaries, labour laws, and employment trends.'
+    })
+
+def blog_list(request):
+    blogs = Article.objects.filter(is_published=True).exclude(article_type='NEWS').order_by('-published_at')
+    paginator = Paginator(blogs, 12)
+    page_obj = paginator.get_page(request.GET.get('page'))
+    return render(request, 'jobs/article_list.html', {
+        'articles': page_obj,
+        'page_obj': page_obj,
+        'page_title': 'Weraiko Blog & Videos',
+        'page_subtitle': 'Career tips, personal insights, and video guides from our team.'
+    })
+
+def article_detail(request, slug):
+    article = get_object_or_404(Article, slug=slug, is_published=True)
+    content_html = _render_full_description(article.content)
+    related = Article.objects.filter(is_published=True, article_type=article.article_type).exclude(pk=article.pk)[:3]
+    
+    # Extract the clean YouTube ID
+    youtube_id = None
+    if article.youtube_url:
+        import re
+        match = re.search(r'(?:youtu\.be/|youtube\.com/(?:watch\?v=|embed/|shorts/))([^&?/]+)', article.youtube_url)
+        if match:
+            youtube_id = match.group(1)
+
+    return render(request, 'jobs/article_detail.html', {
+        'article': article,
+        'article_content_html': content_html,
+        'related_articles': related,
+        'youtube_id': youtube_id,
+    })
+def routes_index(request):
+    """Displays the directory of all routes."""
+    routes = Route.objects.all().order_by('-created_at')
+    
+    # You can add filtering by county here later if you want
+    return render(request, 'jobs/routes_index.html', {
+        'routes': routes,
+        'page_title': 'How to Get There: Kenyan Routes & Directions',
+        'page_subtitle': 'Find the easiest way to travel between major towns, cities, and estates in Kenya.'
+    })
+
+def route_detail(request, pk):
+    """Displays the map and details for a specific route."""
+    route = get_object_or_404(Route, pk=pk)
+    
+    # Create the Google Maps Embed URL dynamically based on the route
+    # This uses the Google Maps Directions embed format
+    map_query = f"{route.from_location} to {route.to_location}"
+    if route.via_location:
+        map_query += f" via {route.via_location}"
+        
+    return render(request, 'jobs/route_detail.html', {
+        'route': route,
+        'map_query': map_query,
     })

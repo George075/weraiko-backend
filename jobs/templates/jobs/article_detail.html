@@ -1,0 +1,50 @@
+{% extends "jobs/base.html" %}
+{% block title %}{{ article.title }} | Weraiko{% endblock %}
+{% block description %}{{ article.excerpt }}{% endblock %}
+
+{% block content %}
+<main style="max-width: 800px; margin: 0 auto; padding: 3rem 1.5rem 5rem; width: 100%; flex: 1;">
+  <a href="{% if article.article_type == 'NEWS' %}{% url 'news_list' %}{% else %}{% url 'blog_list' %}{% endif %}" style="display: inline-flex; align-items: center; gap: .5rem; color: #475569; font-size: .9rem; font-weight: 600; margin-bottom: 2rem; text-decoration: none;">
+    <i class="bi bi-arrow-left"></i> Back to {{ article.get_article_type_display }}
+  </a>
+
+  <div style="margin-bottom: 2.5rem;">
+    <span style="display: inline-block; padding: .35rem .9rem; border-radius: 999px; background: #fef3c7; color: #d97706; font-size: .75rem; font-weight: 800; text-transform: uppercase; margin-bottom: 1.25rem;">{{ article.get_article_type_display }}</span>
+    <h1 style="font-size: clamp(2rem, 4vw, 2.75rem); margin: 0 0 1.5rem; line-height: 1.2; color: #0b1220; font-weight: 800;">{{ article.title }}</h1>
+    
+    <div style="display: flex; gap: 1.5rem; flex-wrap: wrap; color: #64748b; font-size: .9rem; padding-bottom: 2rem; border-bottom: 1px solid #e5e7eb;">
+      <span><i class="bi bi-person-circle" style="color: #f59e0b;"></i> {{ article.author }}</span>
+      <span><i class="bi bi-calendar3" style="color: #f59e0b;"></i> {{ article.published_at|date:"jS F Y" }}</span>
+    </div>
+  </div>
+
+      {% if youtube_id %}
+  <div style="width: 100%; aspect-ratio: 16/9; border-radius: 16px; margin-bottom: 2.5rem; overflow: hidden; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1);">
+    <iframe 
+      width="100%" 
+      height="100%" 
+      src="https://www.youtube.com/embed/{{ youtube_id }}?si=xJT3GrcmB4krQm6V&rel=0" 
+      title="YouTube video player" 
+      frameborder="0" 
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+      referrerpolicy="strict-origin-when-cross-origin" 
+      allowfullscreen>
+    </iframe>
+  </div>
+  {% elif article.cover_image %}
+  <div style="width: 100%; aspect-ratio: 16/9; border-radius: 16px; margin-bottom: 2.5rem; overflow: hidden; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1);">
+    <img src="{{ article.cover_image.url }}" alt="{{ article.title }}" style="width: 100%; height: 100%; object-fit: cover;">
+  </div>
+  {% endif %}
+
+  <div style="font-size: 1.15rem; line-height: 1.9; color: #334155;">
+    {{ article_content_html|safe }}
+  </div>
+
+  <div style="margin-top: 4rem; padding: 2rem; background: #f8fafc; border-radius: 12px; border: 1px solid #e2e8f0; text-align: center;">
+    <h3 style="margin: 0 0 1rem; color: #0b1220;">Looking for a job in Kenya?</h3>
+    <p style="color: #475569; margin-bottom: 1.5rem;">Browse hundreds of verified Kenyan vacancies.</p>
+    <a href="https://www.wera-iko.co.ke/index.html" style="display: inline-block; background: #f59e0b; color: white; padding: 0.75rem 1.5rem; border-radius: 8px; text-decoration: none; font-weight: bold;">Browse Jobs Now</a>
+  </div>
+</main>
+{% endblock %}
